@@ -1,0 +1,28 @@
+services:
+  checkpoint:
+    image: sampheas-ai:gemma
+    command: ["python", "-m", "deploy.model"]
+    volumes:
+      - gemma-checkpoint:/models
+  web:
+    image: sampheas-ai:gemma
+    build:
+      target: web-gpu
+    depends_on:
+      checkpoint:
+        condition: service_completed_successfully
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - gemma-checkpoint:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      start_period: 180s
+volumes:
+  gemma-checkpoint:

@@ -1,0 +1,62 @@
+{
+  "dataset": "Sampheas_AI_Khmer_QA_Combined_Clean.csv",
+  "source_signature": {
+    "size": 1515364525,
+    "mtime_ns": 315507600000000000
+  },
+  "total_records": 1000000,
+  "audited_records": 1000000,
+  "role_counts": {
+    "អ្នកវិភាគទិន្នន័យកម្រិតដំបូង": 56000,
+    "ជំនួយការរបាយការណ៍អាជីវកម្ម": 56000,
+    "ជំនួយការទិន្នន័យទីផ្សារ": 56000,
+    "ជំនួយការរបាយការណ៍ហិរញ្ញវត្ថុ": 56000,
+    "ជំនួយការទិន្នន័យស្តុក": 56000,
+    "ជំនួយការរបាយការណ៍ធនធានមនុស្ស": 56000,
+    "ជំនួយការទិន្នន័យសេវាអតិថិជន": 56000,
+    "ជំនួយការគុណភាពទិន្នន័យ": 56000,
+    "ជំនួយការទិន្នន័យប្រតិបត្តិការ": 56000,
+    "ជំនួយការទិន្នន័យស្រាវជ្រាវ": 56000,
+    "គណនេយ្យករ": 56000,
+    "បុគ្គលិកសេវាអតិថិជន": 56000,
+    "ជំនួយការធនធានមនុស្ស": 56000,
+    "បុគ្គលិកឃ្លាំង": 56000,
+    "ជំនួយការទីផ្សារឌីជីថល": 56000,
+    "បុគ្គលិកជំនួយបច្ចេកទេស": 56000,
+    "អ្នកវិទ្យាសាស្ត្រទិន្នន័យ": 56000,
+    "គ្រប់មុខតំណែង": 48000
+  },
+  "issue_counts": {},
+  "duplicate_extra_occurrences": {
+    "exact_rows": 0,
+    "exact_questions": 0,
+    "exact_answers": 0,
+    "normalized_rows": 0,
+    "normalized_questions": 0,
+    "normalized_answers": 0
+  },
+  "numeric_patterns": 438224,
+  "rows_in_repeated_numeric_patterns": 703310,
+  "repeated_numeric_pattern_percent": 70.33,
+  "heuristic_question_families": 40255,
+  "text_lengths_characters": {
+    "question": {
+      "min": 53,
+      "mean": 199.99,
+      "max": 336
+    },
+    "answer": {
+      "min": 78,
+      "mean": 298.93,
+      "max": 491
+    }
+  },
+  "arithmetic": {
+    "passed": 397611
+  },
+  "limitations": [
+    "128-bit hashes used for duplicate detection.",
+    "Numeric patterns and family keys are heuristics, not semantic clusters.",
+    "Arithmetic checks explicit equations only; semantic and Khmer quality require review."
+  ]
+}

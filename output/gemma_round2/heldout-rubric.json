@@ -1,0 +1,37 @@
+{
+  "V3-MD-005-F1": {
+    "already_covered": "The candidate shows clicks alongside buyers.",
+    "acceptable_coaching": "Ask which metric the team agreed to use to measure sales and why, or how the candidate explained the distinction between clicks and actual purchasers.",
+    "avoid": "Reasking the candidate to include the number of buyers or assuming the purchase metric was already agreed."
+  },
+  "V3-HRR-005-F1": {
+    "already_covered": "The candidate proposes reporting totals by day instead of individual records.",
+    "acceptable_coaching": "Check permission or explain how to suppress or combine small groups that could still expose an identity.",
+    "avoid": "Asking the candidate to switch to aggregate figures again or claiming any aggregate is automatically safe."
+  },
+  "V3-OD-005-F1": {
+    "already_covered": "The candidate compares completed jobs per hour.",
+    "acceptable_coaching": "Ask where actual hours came from, or how they would report the raw totals together with the rates.",
+    "avoid": "Reasking for a per-hour rate, or treating a rate per person as a substitute for the given concern about different working hours."
+  },
+  "V3-CS-006-F1": {
+    "already_covered": "The candidate checked another branch for the desired model.",
+    "acceptable_coaching": "Ask what alternative the candidate offered if stock was unavailable, or what the customer eventually chose or was told next.",
+    "avoid": "Asking them to check another branch as if that step had not occurred, or assuming the item was found."
+  },
+  "V3-DM-005-F1": {
+    "already_covered": "The candidate put the time and location in the post's text as well as the image.",
+    "acceptable_coaching": "Ask how they verified that someone could read the published information, such as testing on a phone or asking a viewer to check.",
+    "avoid": "Reasking the candidate to put the same details into text."
+  },
+  "V3-ALL-005-F1": {
+    "already_covered": "The candidate added an owner to the meeting notes.",
+    "acceptable_coaching": "Ask what the original feedback was or what improved after the team used the revised notes.",
+    "avoid": "Reasking the candidate to add an owner."
+  },
+  "V3-ALL-005-F2": {
+    "already_covered": "The team criticized missing deadlines; the candidate added owners and deadlines; the team could follow work more easily.",
+    "acceptable_coaching": "Recognize the received feedback, the specific change, and the observed outcome. Treat the response as complete.",
+    "avoid": "Asking for the initial feedback, the action, or the result again; adding a required step that the question did not ask for."
+  }
+}

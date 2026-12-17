@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "train": "f08de19ace4ed1987e47153ee5d85cd3f87be2c89d2b925996a78b668eaa041b",
+    "validation": "00e91cbf5e010cd4eacb0f00dff12b808997462d7a1689cd337c9bf1465ec610",
+    "test": "814526ab5bde2c635227c60b100f57d279a6a95060217a77133a6b3eaf381b18"
+  },
+  "counts": {
+    "train": 72,
+    "validation": 6,
+    "test": 7
+  },
+  "added": 37,
+  "new_scenarios": 18
+}

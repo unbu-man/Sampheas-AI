@@ -1,0 +1,408 @@
+{
+  "record_count": 1000000,
+  "role_profile": [
+    {
+      "role_id": "R01",
+      "role": "អ្នកវិភាគទិន្នន័យកម្រិតដំបូង",
+      "rows": 56000,
+      "numeric_patterns": 25370,
+      "base_question_families": 2431,
+      "mean_question_chars": 202.07,
+      "mean_answer_chars": 301.39
+    },
+    {
+      "role_id": "R02",
+      "role": "ជំនួយការរបាយការណ៍អាជីវកម្ម",
+      "rows": 56000,
+      "numeric_patterns": 25286,
+      "base_question_families": 2320,
+      "mean_question_chars": 208.21,
+      "mean_answer_chars": 306.47
+    },
+    {
+      "role_id": "R03",
+      "role": "ជំនួយការទិន្នន័យទីផ្សារ",
+      "rows": 56000,
+      "numeric_patterns": 24888,
+      "base_question_families": 2293,
+      "mean_question_chars": 200.9,
+      "mean_answer_chars": 300.66
+    },
+    {
+      "role_id": "R04",
+      "role": "ជំនួយការរបាយការណ៍ហិរញ្ញវត្ថុ",
+      "rows": 56000,
+      "numeric_patterns": 23277,
+      "base_question_families": 2206,
+      "mean_question_chars": 201.54,
+      "mean_answer_chars": 293.98
+    },
+    {
+      "role_id": "R05",
+      "role": "ជំនួយការទិន្នន័យស្តុក",
+      "rows": 56000,
+      "numeric_patterns": 24658,
+      "base_question_families": 2284,
+      "mean_question_chars": 195.36,
+      "mean_answer_chars": 294.47
+    },
+    {
+      "role_id": "R06",
+      "role": "ជំនួយការរបាយការណ៍ធនធានមនុស្ស",
+      "rows": 56000,
+      "numeric_patterns": 23641,
+      "base_question_families": 2223,
+      "mean_question_chars": 200.17,
+      "mean_answer_chars": 297.15
+    },
+    {
+      "role_id": "R07",
+      "role": "ជំនួយការទិន្នន័យសេវាអតិថិជន",
+      "rows": 56000,
+      "numeric_patterns": 24829,
+      "base_question_families": 2293,
+      "mean_question_chars": 199.55,
+      "mean_answer_chars": 295.16
+    },
+    {
+      "role_id": "R08",
+      "role": "ជំនួយការគុណភាពទិន្នន័យ",
+      "rows": 56000,
+      "numeric_patterns": 25343,
+      "base_question_families": 2320,
+      "mean_question_chars": 207.23,
+      "mean_answer_chars": 303.44
+    },
+    {
+      "role_id": "R09",
+      "role": "ជំនួយការទិន្នន័យប្រតិបត្តិការ",
+      "rows": 56000,
+      "numeric_patterns": 23383,
+      "base_question_families": 2214,
+      "mean_question_chars": 194.75,
+      "mean_answer_chars": 290.53
+    },
+    {
+      "role_id": "R10",
+      "role": "ជំនួយការទិន្នន័យស្រាវជ្រាវ",
+      "rows": 56000,
+      "numeric_patterns": 25375,
+      "base_question_families": 2320,
+      "mean_question_chars": 208.22,
+      "mean_answer_chars": 303.8
+    },
+    {
+      "role_id": "R11",
+      "role": "គណនេយ្យករ",
+      "rows": 56000,
+      "numeric_patterns": 23148,
+      "base_question_families": 2208,
+      "mean_question_chars": 199.11,
+      "mean_answer_chars": 293.11
+    },
+    {
+      "role_id": "R12",
+      "role": "បុគ្គលិកសេវាអតិថិជន",
+      "rows": 56000,
+      "numeric_patterns": 23485,
+      "base_question_families": 2232,
+      "mean_question_chars": 195.65,
+      "mean_answer_chars": 294.27
+    },
+    {
+      "role_id": "R13",
+      "role": "ជំនួយការធនធានមនុស្ស",
+      "rows": 56000,
+      "numeric_patterns": 23470,
+      "base_question_families": 2218,
+      "mean_question_chars": 199.09,
+      "mean_answer_chars": 293.46
+    },
+    {
+      "role_id": "R14",
+      "role": "បុគ្គលិកឃ្លាំង",
+      "rows": 56000,
+      "numeric_patterns": 23131,
+      "base_question_families": 2204,
+      "mean_question_chars": 191.76,
+      "mean_answer_chars": 287.38
+    },
+    {
+      "role_id": "R15",
+      "role": "ជំនួយការទីផ្សារឌីជីថល",
+      "rows": 56000,
+      "numeric_patterns": 23417,
+      "base_question_families": 2214,
+      "mean_question_chars": 196.08,
+      "mean_answer_chars": 299.05
+    },
+    {
+      "role_id": "R16",
+      "role": "បុគ្គលិកជំនួយបច្ចេកទេស",
+      "rows": 56000,
+      "numeric_patterns": 23413,
+      "base_question_families": 2220,
+      "mean_question_chars": 195.54,
+      "mean_answer_chars": 298.47
+    },
+    {
+      "role_id": "R17",
+      "role": "អ្នកវិទ្យាសាស្ត្រទិន្នន័យ",
+      "rows": 56000,
+      "numeric_patterns": 23590,
+      "base_question_families": 2225,
+      "mean_question_chars": 205.34,
+      "mean_answer_chars": 303.47
+    },
+    {
+      "role_id": "R18",
+      "role": "គ្រប់មុខតំណែង",
+      "rows": 48000,
+      "numeric_patterns": 30428,
+      "base_question_families": 2091,
+      "mean_question_chars": 199.13,
+      "mean_answer_chars": 328.75
+    }
+  ],
+  "length_profile": [
+    {
+      "field": "question",
+      "min": 53,
+      "p25": 182.0,
+      "median": 200.0,
+      "p75": 220.0,
+      "max": 336
+    },
+    {
+      "field": "answer",
+      "min": 78,
+      "p25": 262.0,
+      "median": 307.0,
+      "p75": 329.0,
+      "max": 491
+    }
+  ],
+  "repetition": {
+    "full_question_numeric_patterns": 438224,
+    "percent_rows_in_repeated_numeric_patterns": 70.33,
+    "base_question_families": 40255,
+    "median_rows_per_base_family": 14.0,
+    "largest_base_family_rows": 16809,
+    "percent_rows_in_largest_100_families": 17.81,
+    "percent_rows_in_largest_1000_families": 41.84,
+    "families_shared_across_roles": 244
+  },
+  "literal_text_signals": [
+    {
+      "signal": "Question contains digits",
+      "rows": 999836,
+      "percent": 99.98
+    },
+    {
+      "signal": "Question has 2+ question marks",
+      "rows": 964001,
+      "percent": 96.4
+    },
+    {
+      "signal": "Question mentions percentage",
+      "rows": 92407,
+      "percent": 9.24
+    },
+    {
+      "signal": "Q or A contains listed English technical terms",
+      "rows": 25215,
+      "percent": 2.52
+    },
+    {
+      "signal": "Answer contains the Khmer phrase 'I will'",
+      "rows": 994845,
+      "percent": 99.48
+    },
+    {
+      "signal": "Question mentions example / experience",
+      "rows": 77680,
+      "percent": 7.77
+    }
+  ],
+  "literal_signals_by_role": {
+    "អ្នកវិភាគទិន្នន័យកម្រិតដំបូង": {
+      "answer_contains_i_will": 55798,
+      "question_has_number": 55895,
+      "question_requests_example_or_experience": 4125,
+      "question_has_multiple_questions": 54001,
+      "explicit_english_technical_term": 2808,
+      "question_mentions_percentage": 5591
+    },
+    "ជំនួយការរបាយការណ៍អាជីវកម្ម": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55798,
+      "question_mentions_percentage": 5602,
+      "explicit_english_technical_term": 2801,
+      "question_requests_example_or_experience": 4174,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទិន្នន័យទីផ្សារ": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55697,
+      "question_mentions_percentage": 5602,
+      "explicit_english_technical_term": 2800,
+      "question_requests_example_or_experience": 4133,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការរបាយការណ៍ហិរញ្ញវត្ថុ": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55600,
+      "question_mentions_percentage": 5600,
+      "question_requests_example_or_experience": 4161,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទិន្នន័យស្តុក": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55799,
+      "explicit_english_technical_term": 2800,
+      "question_mentions_percentage": 2801,
+      "question_requests_example_or_experience": 4207,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការរបាយការណ៍ធនធានមនុស្ស": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55700,
+      "question_requests_example_or_experience": 4146,
+      "explicit_english_technical_term": 2800,
+      "question_mentions_percentage": 5600,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទិន្នន័យសេវាអតិថិជន": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55701,
+      "question_requests_example_or_experience": 4218,
+      "question_mentions_percentage": 5601,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការគុណភាពទិន្នន័យ": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55800,
+      "explicit_english_technical_term": 2801,
+      "question_mentions_percentage": 8401,
+      "question_requests_example_or_experience": 4140,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទិន្នន័យប្រតិបត្តិការ": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55709,
+      "question_mentions_percentage": 8404,
+      "question_requests_example_or_experience": 4164,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទិន្នន័យស្រាវជ្រាវ": {
+      "question_has_number": 56000,
+      "answer_contains_i_will": 55799,
+      "explicit_english_technical_term": 2800,
+      "question_mentions_percentage": 5602,
+      "question_requests_example_or_experience": 4104,
+      "question_has_multiple_questions": 54000
+    },
+    "គណនេយ្យករ": {
+      "question_has_number": 55994,
+      "answer_contains_i_will": 55499,
+      "question_requests_example_or_experience": 4180,
+      "question_mentions_percentage": 5598,
+      "question_has_multiple_questions": 54000
+    },
+    "បុគ្គលិកសេវាអតិថិជន": {
+      "question_has_number": 55990,
+      "answer_contains_i_will": 55720,
+      "question_requests_example_or_experience": 4134,
+      "question_mentions_percentage": 5604,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការធនធានមនុស្ស": {
+      "question_has_number": 55993,
+      "answer_contains_i_will": 55696,
+      "question_requests_example_or_experience": 4111,
+      "question_mentions_percentage": 5602,
+      "question_has_multiple_questions": 54000
+    },
+    "បុគ្គលិកឃ្លាំង": {
+      "question_has_number": 55996,
+      "answer_contains_i_will": 55704,
+      "question_requests_example_or_experience": 4086,
+      "question_mentions_percentage": 2799,
+      "question_has_multiple_questions": 54000
+    },
+    "ជំនួយការទីផ្សារឌីជីថល": {
+      "question_has_number": 55995,
+      "answer_contains_i_will": 55601,
+      "question_mentions_percentage": 5598,
+      "question_requests_example_or_experience": 4157,
+      "question_has_multiple_questions": 54000
+    },
+    "បុគ្គលិកជំនួយបច្ចេកទេស": {
+      "question_has_number": 55992,
+      "answer_contains_i_will": 55626,
+      "question_mentions_percentage": 2803,
+      "question_requests_example_or_experience": 4208,
+      "question_has_multiple_questions": 54000
+    },
+    "អ្នកវិទ្យាសាស្ត្រទិន្នន័យ": {
+      "question_has_number": 55992,
+      "answer_contains_i_will": 55600,
+      "question_mentions_percentage": 5599,
+      "explicit_english_technical_term": 5605,
+      "question_requests_example_or_experience": 4179,
+      "question_has_multiple_questions": 54000
+    },
+    "គ្រប់មុខតំណែង": {
+      "answer_contains_i_will": 47998,
+      "question_requests_example_or_experience": 7053,
+      "question_has_number": 47989,
+      "question_has_multiple_questions": 46000
+    }
+  },
+  "workflow_fit": [
+    {
+      "workflow": "Filter by career",
+      "assessment": "Supported",
+      "evidence_or_action": "17 job roles plus a general label; review coverage within each career."
+    },
+    {
+      "workflow": "Filter by question type and topic",
+      "assessment": "Metadata needed",
+      "evidence_or_action": "The source has only role, question, answer. Add reviewed category and topic labels."
+    },
+    {
+      "workflow": "Retrieve and rank Q&A",
+      "assessment": "Prototype candidate",
+      "evidence_or_action": "Use curated examples. Test matching quality on Khmer queries and avoid returning many variants of one family."
+    },
+    {
+      "workflow": "Interview practice",
+      "assessment": "Usable after curation",
+      "evidence_or_action": "Questions are available; check realism, difficulty, variety, and role relevance."
+    },
+    {
+      "workflow": "Explanation / sample answer",
+      "assessment": "Usable after content review",
+      "evidence_or_action": "Separate complete sample answers from answer guidance; review technical depth and natural Khmer."
+    },
+    {
+      "workflow": "Evaluate a candidate response",
+      "assessment": "Not validated by this dataset",
+      "evidence_or_action": "Use a rubric and a separate human-reviewed response/feedback benchmark; accept valid alternative answers."
+    },
+    {
+      "workflow": "Fine-tuning and final evaluation",
+      "assessment": "Further preparation needed",
+      "evidence_or_action": "Curate, document provenance, label metadata, review semantic overlap, and test on human-reviewed held-out questions."
+    }
+  ],
+  "verdict": "Usable as a curated prototype Q&A bank. Feedback quality and training readiness are not established.",
+  "limitations": [
+    "128-bit hashes used for duplicate detection.",
+    "Numeric patterns and family keys are heuristics, not semantic clusters.",
+    "Arithmetic checks explicit equations only; semantic and Khmer quality require review.",
+    "Keyword signals are not validated topic or quality labels.",
+    "Selected qualitative examples do not estimate the proportion of errors.",
+    "Retrieval relevance, native Khmer quality, factual accuracy and feedback reliability were not benchmarked."
+  ]
+}

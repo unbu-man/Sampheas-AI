@@ -1,0 +1,6 @@
+services:
+  web:
+    environment:
+      SAMPHEAS_COLAB_QUEUE: /run/interview
+    volumes:
+      - ${SAMPHEAS_QUEUE:?Start the Colab launcher first}:/run/interview

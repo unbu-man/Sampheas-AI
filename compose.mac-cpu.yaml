@@ -1,0 +1,27 @@
+name: sampheas-gemma-cpu
+services:
+  web:
+    image: sampheas-gemma:mac-cpu
+    build:
+      context: .
+      dockerfile: Dockerfile.mac-cpu
+    ports:
+      - "127.0.0.1:8767:8765"
+    volumes:
+      - type: bind
+        source: ${SAMPHEAS_CPU_WEIGHTS_DIR:-./output/mac-cpu/weights}
+        target: /weights
+        read_only: true
+        bind:
+          create_host_path: false
+      - reviews:/reviews
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; r=json.load(u.urlopen('http://127.0.0.1:8765/api/runtime',timeout=5));assert r['checkpoint']['device']=='Docker CPU' and not r['remote_interview']"]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+      start_period: 10m
+volumes:
+  reviews:
+    name: sampheas-interview-reviews
+    external: true

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside Sampheas-AI • Decision replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#192f33;font:16px/1.55 system-ui,sans-serif}main,header>div{max-width:1060px;margin:auto;padding:24px}
+header{background:#123439;color:white;border-top:5px solid #5cdec4}header>div{padding-block:32px}h1{font-size:clamp(32px,6vw,50px);line-height:1.1;letter-spacing:-.045em;margin:10px 0 12px}h2{letter-spacing:-.025em;line-height:1.25;font-size:23px;margin:4px 0 14px}p{margin:9px 0}header p{color:#d0eae7;max-width:800px}.tag{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:#237566}header .tag{color:#83ebcf}
+button,select{font:inherit;color:inherit;border:1px solid #a3b9b3;background:white;border-radius:9px;padding:10px 13px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#155b53;color:white;border-color:#155b53}nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{margin:0 0 16px}select{margin-left:auto}article,details{padding:20px 23px;background:white;border:1px solid #d6e0d9;border-radius:14px;margin:12px 0;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid article{margin:0}.km{font:18px/1.95 "Khmer Sangam MN","Noto Sans Khmer",sans-serif;overflow-wrap:anywhere;margin:6px 0 12px}.muted,small{font-size:14px;color:#486369}.bad{color:#963d22;background:#fff0e2}.good{background:#e2f6ee;color:#106554}.pill{font-size:14px;font-weight:650;border-radius:6px;display:inline-block;padding:4px 8px}
+pre,code{font:14px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f1;padding:3px 6px;border-radius:6px}pre{padding:12px}
+summary{cursor:pointer;font-weight:650}details[open] summary{margin-bottom:12px}.meter{height:10px;margin:10px 0 8px;background:#e4ece9;border-radius:6px;position:relative}.meter:after{position:absolute;content:"";left:87.5%;top:-4px;height:18px;background:#172f32;width:2px}.meter i{display:block;min-height:100%;background:#1f917a;border-radius:6px}.meter i.low{background:#cd7d40}
+blockquote{border-left:3px solid #8cbbb1;margin:12px 0;padding-left:14px}.item{border-top:1px solid #e2e9e5;padding:11px 0}.score{font-size:26px;letter-spacing:-.04em;font-weight:730}.rank{display:grid;grid-template-columns:1fr 1.3fr 80px;gap:10px;align-items:center}.rank .km{font-size:16px;margin:0}.rank b{text-align:right}footer{margin:24px 0}a{color:#155b53}b{overflow-wrap:anywhere} @media(max-width:730px){.grid{grid-template-columns:1fr}main,header>div{padding:16px}article,details{padding:15px}select{width:100%}.rank{grid-template-columns:1fr 70px}.rank .km{grid-row:2;grid-column:1/-1}nav button{font-size:14px} }
+</style>
+<header><div><div class="tag">Group 6 &nbsp; / &nbsp; Sampheas-AI &nbsp; / &nbsp; Offline replay</div>
+<h1>How did it decide?</h1><p>Inspect two decisions for each of 17 careers. The saved evaluation used synthetic Khmer replies. Choose a role to follow the text through the code.</p></div></header>
+<main>
+<nav><button id="job">Career matching</button><button id="beh">Behavioral feedback</button><button id="arch">Architecture</button><select id="role" aria-label="Career"></select></nav>
+<div id="view"></div>
+<footer class="muted">Source files in output/holdout170 include results.jsonl, scored.json and before/career.py. The replay uses the saved intermediate grading output and reruns local Python checks. The original run did not record raw letter choices, logits or attention maps. No GPU or internet connection is used here.</footer>
+</main>
+<script>
+const data=/*TRACES*/;
+const by=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const km=s=>'<div lang="km" class="km">'+esc(s)+'</div>', pill=(ok,s)=>'<span class="pill '+(ok?'good':'bad')+'">'+esc(s)+'</span>', fmt=r=>(r*100).toFixed(2)+'%', tag=t=>'<div class="tag">'+esc(t)+'</div>', list=l=>esc(l.join(', ')||'none')
+const details=(s,body)=>'<details><summary>'+esc(s)+'</summary>'+body+'</details>', dump=obj=>'<pre>'+esc(JSON.stringify(obj,null,2))+'</pre>'
+const article=(label,body)=>'<article>'+tag(label)+body+'</article>', h=t=>'<h2>'+esc(t)+'</h2>', p=t=>'<p>'+esc(t)+'</p>'
+for(const t of data)by('role').add(new Option(t.name,t.code))
+let tab='job',sim=false
+function compare(t,d,label){
+ const r=d.rank.find(x=>x.id==t.id)
+ return article(label,h(d.decision.join(' / ')||'Ask for clarification')+km(d.x)+'<small>Best name for the intended role</small>'+km(r.title)+
+ '<div class="score">'+fmt(r.ratio)+'</div><div class="meter"><i class="'+(r.ratio<.875?'low':'')+'" style="width:'+fmt(r.ratio)+'"></i></div>'+
+ '<pre>M = '+r.blocks.join(' + ')+' = '+r.m+'\n2 × '+r.m+' / ('+r.n+' + '+r.k+')</pre>'+
+ (d.eligible?pill(d.fuzzy.includes(t.id),d.fuzzy.includes(t.id)?'Intended role passed fuzzy check':'Intended role excluded'):
+ pill(false,'Outside 5–60 code points')+p('The matcher skipped this comparison. The score above is a diagnostic calculation only.'))+
+ (d.decision.length&&!d.fuzzy.length?p('An exact phrase inside the sentence supplied the final role.'):''))
+}
+function career(t){
+ return article('01   /   '+t.code+'-typo',h(t.name)+km(t.text)+p('The previous and current versions identified 3/17 and 17/17 intended roles respectively. Both used the same 87.5% similarity threshold.'))+
+ '<div class="grid">'+compare(t,t.old,'02   /   Previous candidate')+compare(t,t.new,'03   /   Current candidate')+'</div>'+
+ article('04   /   Competing roles',h('How close was the next match?')+p('The matcher keeps the best Khmer name or alias per role. A score must reach 87.5% and be less than 5 percentage points behind the leader. A tie among qualifying roles triggers clarification.')+
+ t.new.rank.map(r=>'<div class="item rank"><span>'+esc(r.role)+'</span>'+km(r.title)+'<b>'+fmt(r.ratio)+'</b></div>').join(''))+
+ details('How to read the calculation',p('SequenceMatcher recursively finds non-overlapping matching blocks. M is the total number of matching Unicode code points. The denominator counts both strings, including combining marks. The black line marks the cutoff. A score measures character overlap, with no probability interpretation.')+p('The exact-title and short-name branches can bypass fuzzy search. The 17 examples here all reached the fuzzy matcher.'))
+}
+function verdict(r){
+ return '<p><b>Credited</b> &nbsp;'+list(r.matched_checks)+'</p><p><b>Unconfirmed</b> &nbsp;'+list(r.unconfirmed_checks)+'</p>'+km(r.feedback)
+}
+function behavior(t){
+ const b=t.behavior,letters=Object.entries(b.ctx.candidate)
+ const controls=b.alt?'<div class="row"><button id="saved" aria-pressed="'+!sim+'">Recorded</button><button id="sim" aria-pressed="'+sim+'">'+(b.toggle=='notify'?'Require direct notification evidence':'Relax documentation check')+'</button></div>':''
+ const result=sim&&b.alt?b.alt:b.final
+ return article('01   /   '+b.id+'   /   '+b.q,h(t.name)+pill(b.passed,b.passed?'Saved pass':'Saved miss')+' '+pill(b.rules,b.rules?'Rules passed':'Rules missed')+p('Rules passed 10/17. Gemma with checks passed 14/17 in both versions. Inspect Digital Marketing, Inventory Data and Customer Service Data for the three misses.')+km(b.ctx.question)+
+ letters.map(([id,x])=>'<blockquote><b>Excerpt '+esc(id)+'</b>'+km(x)+'</blockquote>').join('')+p('A means no excerpt proves the requested step. The excerpts are reconstructed from the saved reply.'))+
+ article('02   /   Evidence after merging rules and Gemma',p('Initial rule matches were '+(b.base.matched_checks.join(', ')||'absent')+'. The following quotes survived the combined checks before final review.')+
+ (b.merged.evidence.map(e=>'<div class="item"><b>'+esc(e.key)+'</b> &nbsp; '+esc(letters.filter(([,x])=>x==e.quote).map(([id])=>id).join(', '))+km(e.quote)+'</div>').join('')||p('No retained quote.'))+
+ (b.guards.length?'<h3>Final step checks</h3>'+b.guards.map(g=>'<div class="item"><b>'+esc(g.key)+'</b> · '+(g.strict?'Direct match required':'Prior quote allowed')+'<br>'+pill(!!g.hit,g.hit||'No direct match')+'<pre>'+esc(g.regex)+'</pre></div>').join(''):p('No custom step list for this question. The general review and any question-specific corrections still apply.')))+
+ article('03   /   Feedback',controls+(sim&&b.alt?p('Local experiment only. One evidence requirement changed. The model and saved scores stayed fixed.'):p('Recorded final feedback'))+verdict(result)+
+ '<div class="item"><b>Original evaluation</b>'+p(b.reason)+'</div>')+
+ details('Compare the rules-only response and the intermediate response',h('Rules only')+km(b.rulesText)+h('Before final review')+verdict(b.merged))+
+ details('Reconstructed model context and rubric',p('The reference example supplies context. Only candidate excerpts are eligible as evidence.')+dump(b.ctx)+dump(b.checks))+
+ details('Evaluation criteria',p(b.expected))
+}
+function architecture(){
+ return article('01   /   Career router',h('Which interview should start?')+
+ '<pre>Khmer reply → normalize → parse title and choices\n→ exact names / aliases → fuzzy fallback → role or clarification\n→ 1 general + 1 behavioral + 2 technical questions</pre>'+
+ p('Normalize Unicode and common Khmer spelling forms, remove zero-width spaces and repair some misplaced subscripts. Keep separate job mentions, suppress shorter names inside longer matches and strip known surrounding phrases before fuzzy matching.')+
+ '<pre>s(x,y) = 2 × matched code points / (len(x) + len(y))\nrole score = max s(x,y) over its Khmer names\nkeep if score ≥ 0.875 and best − score < 0.05</pre>'+
+ p('The threshold applies only to the fuzzy branch. The short form ផ្នែកឃ្លាំង is a dictionary entry. The original HR Reporting example exceeded the length limit, so an embedded HR alias won.'))+
+ article('02   /   Behavioral grading',h('Which actions did the candidate describe?')+
+ '<pre>Question ID → rubric + example → baseline rules\n→ scope and contradiction checks → per-step quote selection\n→ evidence validation → final review → Khmer coaching</pre>'+
+ p('Gemma 4 E4B uses a 4-bit base with a rank-8 LoRA adapter on the attention query and output projections of layers 30 through 41. Its ordinary transformer layers process the prompt. The grader reads the highest logit among allowed single-token spellings of the choice letters.')+
+ '<pre>ΔW = (16 / 8) × B × A\nchoice = label(argmax over allowed token logits)</pre>'+
+ p('An early rules correction can skip the model. Proposed contradictions require consistent decisions on two prompts with the labels reversed. For ordinary coverage, a rule quote has priority over the selected excerpt. Some checks require specific values or a second verification with the example hidden.')+
+ '<pre>For custom coaching steps only\ncredit = direct match OR\n    (prior hit AND literal quote retained AND no ! prefix)</pre>'+
+ p('A leading ! is a marker in the application. It requires a direct, non-negated pattern match. A missing marker permits a real quote to support the wrong action. In the loaded bank, 8 of 38 behavioral questions have custom step lists and 5 of 87 criteria specify extra verification guidance.'))+
+ article('03   /   Chatbot retrieval',h('Where do n-grams appear?')+
+ p('The separate Q&A search builds character 3-, 4- and 5-grams from compact text. Each sparse vector is L2-normalized. A dot product gives cosine similarity before any support and topic adjustments.')+
+ '<pre>w(g,d) = √count(g,d) × ln(1 + N / (1 + df(g)))\nv(d) = w(d) / ‖w(d)‖₂</pre>'+
+ p('N counts indexed texts. df counts texts containing the gram. Neither career routing nor rubric grading queries this index.'))+
+ article('04   /   Limits',h('What can these examples prove?')+p('These are 34 selected cases from the existing 170-case evaluation. Each group has one example per role. The previous and current evaluations used the same underlying model assessments. Review changed 7 of 17 intermediate behavioral messages, but the two versions produced the same 17 final behavioral messages. The two interactive experiments rerun only the final check.'))
+}
+function render(){
+ const t=data.find(x=>x.code==by('role').value)
+ for(const id of ['job','beh','arch'])by(id).setAttribute('aria-pressed',id==tab)
+ by('role').hidden=tab=='arch'
+ by('view').innerHTML=tab=='job'?career(t):tab=='beh'?behavior(t):architecture()
+ if(by('sim'))for(const id of ['saved','sim'])by(id).onclick=()=>{sim=id=='sim';render();by(id).focus({preventScroll:true})}
+}
+for(const id of ['job','beh','arch'])by(id).onclick=()=>{if(id=='beh'&&tab!='beh')by('role').value='DM';tab=id;sim=false;render()}
+by('role').onchange=()=>{sim=false;render()}
+by('role').value='HRR';render()
+</script></html>

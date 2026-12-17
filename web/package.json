@@ -1,0 +1,16 @@
+{
+  "name": "sampheas-ai-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --jsx=automatic --minify --outfile=dist/app.js && cp index.html dist/index.html"
+  },
+  "dependencies": {
+    "lucide-react": "1.40.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "dataset": "Sampheas-AI Khmer Interview v3",
+  "source": "newly_authored_scenarios",
+  "review_status": "pending_human_review",
+  "roles": 18,
+  "named_careers": 17,
+  "rows": {
+    "train": 126,
+    "validation": 36,
+    "test": 42
+  },
+  "question_counts": {
+    "train": 57,
+    "validation": 18,
+    "test": 18
+  },
+  "feedback_counts": {
+    "train": 69,
+    "validation": 18,
+    "test": 24
+  },
+  "training_fields": [
+    "role",
+    "question",
+    "answer"
+  ],
+  "split_method": "Distinct authored scenarios; every linked feedback example inherits its question split.",
+  "token_counts": {
+    "train": {
+      "max_combined": 749,
+      "max_answer": 317
+    },
+    "validation": {
+      "max_combined": 579,
+      "max_answer": 281
+    },
+    "test": {
+      "max_combined": 761,
+      "max_answer": 310
+    }
+  },
+  "colab_checks": {
+    "scenario_overlap": 0,
+    "normalized_question_overlap": 0,
+    "earlier_curated_question_duplicates": 0,
+    "candidate_evidence_matches": 111,
+    "numeric_answers": 10,
+    "sqlite_fixture": true,
+    "journal_entries": 3,
+    "rows_above_1024_tokens": 0
+  },
+  "file_sha256": {
+    "interview_questions.csv": "faecfef391960ce9629ed623e75332070f7c8ed7740d9715e3845350be7d6ae8",
+    "mock_interview_feedback.csv": "faa35d46a93e871211d76d42f21da31bff8bc06721e12d90891633e15aea1304",
+    "heldout_test.csv": "a2d84ccc3f218889636ff1f40fa437c105d034ae66c2c50c05c17feb62287ba3",
+    "train.jsonl.gz": "cd7df7da299599788215ae313c8267ad6845d0736ea368fc9ce8c0cea44f00a3",
+    "validation.jsonl.gz": "e992def61e579d021b273ff26fc85e463bd904ab18cb1ab86ef4e04ecdb904ec",
+    "test.jsonl.gz": "fae46587df5854ebee018a3b347c1515561e067e2f120b036c1a3c2ec77fb271"
+  }
+}

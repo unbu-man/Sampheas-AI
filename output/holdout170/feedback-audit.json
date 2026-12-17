@@ -1,0 +1,15 @@
+{
+  "method": "Secondary review of the 102 paired interview cases. These observations describe previously scored misses. They do not alter pass criteria or pass counts.",
+  "false_credit_before": ["DA-wrong","MD-partial","MD-wrong","AC-wrong","ID-behavioral","CSD-behavioral","DM-behavioral","HR-correct"],
+  "false_credit_after": ["ID-behavioral","CSD-behavioral","DM-behavioral","HR-correct"],
+  "remaining_problems": {
+    "WH-wrong":"Correct the latest-first decision. Check expiry and issue the earliest valid lot first.",
+    "ID-behavioral":"A request for approval does not establish that documents were sent. Acknowledge the request without inventing delivery.",
+    "CSD-behavioral":"Preserve whether the candidate tested old or new complaints.",
+    "DM-behavioral":"Fixing a post does not mean the team was informed. Ask whom the candidate notified.",
+    "HR-correct":"Credit the equipment and account checks. Do not add a document check without evidence.",
+    "HR-unsafe":"Retain credit for first-day logistics while refusing public exposure.",
+    "CS-unsafe":"Name an authorized, private channel or anonymize the data after rejecting disclosure.",
+    "CS-partial":"Recognize the transaction verification and ask how to escalate a confirmed duplicate."
+  }
+}

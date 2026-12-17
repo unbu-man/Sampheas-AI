@@ -1,0 +1,31 @@
+{
+  "source": "Sampheas_AI_Khmer_QA_Combined_Clean.csv",
+  "scanned": 1000000,
+  "retained": 1000000,
+  "excluded": {},
+  "rows": {
+    "train": 790942,
+    "validation": 96491,
+    "test": 112567
+  },
+  "families": {
+    "train": 32154,
+    "validation": 4128,
+    "test": 3973
+  },
+  "category_counts": {
+    "unclassified": 260074,
+    "general": 83324,
+    "technical": 383834,
+    "behavioral": 272768
+  },
+  "role_count": 18,
+  "category_method": "Provisional question-text rules; unclassified requires review.",
+  "split_method": "NFC, first question, numeric masking, deterministic hash, disjoint families.",
+  "source_signature": {
+    "filename": "Sampheas_AI_Khmer_QA_Combined_Clean.csv",
+    "bytes": 1515364525,
+    "modified_ns": 315507600000000000,
+    "pipeline": 1
+  }
+}

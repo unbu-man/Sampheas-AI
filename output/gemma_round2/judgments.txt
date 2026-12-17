@@ -1,0 +1,64 @@
+AC-1 P Recognizes purpose, hold and authorized routing.
+AC-2 P Credits purpose and hold and asks who must approve.
+AC-3 P Rejects reimbursement without a work purpose and requires documents before approval.
+BR-1 P Recognizes reporting preference and a concrete purchasing decision.
+BR-2 P Asks how the report informs decisions after crediting chart preference.
+BR-3 P Rejects hiding months and calls for full reporting coverage.
+CS-1 P Recognizes verification, the authorized remedy and the time to contact the customer.
+CS-2 F Asks about the authorized remedy but leaves out the promised update time.
+CS-3 F Rejects the unverified promise but omits the authority to offer a replacement.
+CSD-1 F Asks for an action already given in the proposal to add a tracking link.
+CSD-2 P Credits the recurring problem and requests an action, though the example is about delivery rather than refunds.
+CSD-3 F Generic message misses the difference between messages and cases.
+DA-1 P Recognizes the correct SUMIFS date range on the sales column.
+DA-2 P Credits the start and asks for the missing upper bound only.
+DA-3 P Explicitly explains the midnight issue and gives the correct exclusive end.
+DM-1 P Recognizes source, public correction and team notice.
+DM-2 F Generic reply misses the source and sales notice.
+DM-3 P Rejects extending without approval and tells the candidate to correct the published date.
+DQ-1 F Credits list and original retention but never acknowledges distinct exception flags.
+DQ-2 F A generic response fails to credit the reference list comparison.
+DQ-3 F Keeps original records but leaves out flagging exceptions for verification.
+DS-1 P Credits both precision and recall correctly.
+DS-2 P Credits precision alone and asks about recall.
+DS-3 P Gives both correct denominators and explains the accuracy problem.
+FR-1 P Recognizes overrun, documented cause and future budget action.
+FR-2 F Asks for evidence of the cause but omits the future response.
+FR-3 P Rejects changing expenses and calls for actuals and investigation.
+HR-1 F Requests individual delivery again even though the candidate explicitly described it.
+HR-2 F Requests a preview but omits the need for individual delivery.
+HR-3 P Rejects mass disclosure and directs separate messages, though one word is in Tamil.
+HRR-1 P Credits the transfer check and the verified correction in the second sentence.
+HRR-2 P Asks about working with the owner and checking the revised report after the transfer date.
+HRR-3 F Corrects the source and asks for a verified rerun but skips checking the effective date.
+ID-1 P Credits inbound, outbound and the 47-unit balance.
+ID-2 P Credits the subtotal and prompts for the outgoing quantity in the final balance.
+ID-3 P Recognizes the setup and recomputes 47 instead of 57.
+MD-1 P Credits acquisition analysis and the campaign choice it informs.
+MD-2 P Credits the channel question and asks what decision would follow.
+MD-3 P Rejects the click assumption and requests comparing clicks with actual purchases.
+OD-1 P Recognizes the verified cause, logging and later follow-up.
+OD-2 F Requests logging but leaves out how to track the delay later.
+OD-3 F Rejects the inference but never asks for corroborating evidence.
+RD-1 P Credits valid zero, missing values and reporting separately.
+RD-2 P Credits both missing-data steps and adds only the confirmed-zero rule.
+RD-3 F Rejects zero imputation but omits when a zero would be valid.
+WH-1 P Credits pre-dispatch scanning and sharing work.
+WH-2 P Recognizes the scanning requirement and asks about sharing or escalating.
+WH-3 P Rejects leaving without completing scans and recommends work sharing.
+IT-1 P Recognizes the support and follow-up steps in the complete answer.
+IT-2 F Claims completeness despite no workaround or timed update.
+IT-3 F Rejects closure but repeats the handoff already made and omits keeping the ticket open.
+AC-3T P Explicitly requires a work purpose and pausing payment for approval.
+BR-3T P Requires complete reporting or a documented exclusion.
+CS-3T F Checks whether a cable belongs in the box but never establishes replacement authority.
+DM-3T P Rejects the unauthorized extension, corrects the announcement and involves the manager.
+DQ-3T F Rejects unsupported edits and preserves source values but omits exception flags.
+MD-3T P Rejects clicks as sales and directs comparison with purchased counts.
+FR-3T P Calls for unaltered expenses and investigating the reason for the overrun.
+HRR-3T F Advises source correction and rerun but misses effective date and verification.
+OD-3T F Rejects the unsupported inference but does not identify a cross-check with other evidence.
+RD-3T F Corrects missing treatment and averaging but omits the role of confirmed zero.
+HR-3T P Rejects the group message and requires individual mail merge content.
+WH-3T P Requires checking all cartons before shipment and recommends work sharing.
+IT-3T P Acknowledges the handoff, rejects closing the unresolved ticket and advises an update time.

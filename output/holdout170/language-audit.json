@@ -1,0 +1,10 @@
+{
+  "content_passes": 155,
+  "thai_script_in_passing_outputs": [
+    "AC-unseen",
+    "HR-unseen",
+    "IT-unseen"
+  ],
+  "passes_with_thai_script_excluded": 152,
+  "total": 170
+}

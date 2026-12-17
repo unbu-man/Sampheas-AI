@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      target: web-cpu
+    ports:
+      - "127.0.0.1:${SAMPHEAS_PORT:-8765}:8765"
+    volumes:
+      - reviews:/reviews
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/api/practice/catalog', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  reviews:
+    name: ${SAMPHEAS_REVIEWS_VOLUME:-sampheas-interview-reviews}
